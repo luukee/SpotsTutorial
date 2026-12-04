@@ -16,8 +16,20 @@ import { problemStation } from '../shell/problem-station.js';
 export function searchScreen() {
   const rawQuery = state.currentSearchQuery;
   const q = rawQuery.trim().toLowerCase();
-  const results = q.length === 0 ? [] :
-    D.searchCorpus.filter(it => it.name.toLowerCase().includes(q)).slice(0, 24);
+  const rawMatches = q.length === 0 ? [] :
+    D.searchCorpus.filter(it => it.name.toLowerCase().includes(q));
+  // Left/right body parts share identical symptom names (e.g. Arm pain on
+  // left_arm and right_arm). Production search dedupes by symptom id; here
+  // we collapse by display name so the list doesn't show twin pills.
+  const seenNames = new Set();
+  const results = [];
+  for (const it of rawMatches) {
+    const key = it.name.toLowerCase();
+    if (seenNames.has(key)) continue;
+    seenNames.add(key);
+    results.push(it);
+    if (results.length >= 24) break;
+  }
   const hasQuery = rawQuery.length > 0;
   const hasResults = results.length > 0;
 
