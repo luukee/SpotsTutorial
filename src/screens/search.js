@@ -98,10 +98,10 @@ export function searchScreen() {
     siteHeader(),
     el('main', { class: 'site-main search-page' },
       el('h1', { class: 'page-title' }, t('Search')),
-      el('p', { class: 'page-subtitle' }, t('Tell us the problems your child is still having:')),
+      el('p', { class: 'page-subtitle' }, t('Tell us the problems you are having:')),
       el('div', { class: 'two-col' },
         el('div', { class: 'search-column' },
-          el('label', { class: 'search-label', for: 'search-input' }, t('My child is having:')),
+          el('label', { class: 'search-label', for: 'search-input' }, t('I am having:')),
           el('div', { class: 'search-box' + (hasQuery ? ' has-query' : '') },
             el('input', {
               id: 'search-input',
