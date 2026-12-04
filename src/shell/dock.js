@@ -68,12 +68,10 @@ export function tutorialDock() {
       el('div', { class: 'progress-fill', style: { width: pct + '%' } }),
     ),
     el('ul', { class: 'tdp-list' }, items.map(it => {
-      // Six demos are wired: search, body-parts, activities, feelings,
-      // past-problems, completed (logout flow). Welcome is intentionally
-      // skipped — the user has, by definition, already done it. `reviewed`
-      // is still a tutorial-flag milestone with no walkthrough — keep its
-      // `?` disabled.
-      const HINT_KEYS = new Set(['search', 'body-parts', 'activities', 'feelings', 'past-problems', 'reviewed', 'delete', 'completed']);
+      // Session-1 demos plus session-2 `report` (reuses the Activities
+      // walkthrough) and `reviewed` / `delete` / `completed`. Welcome is
+      // intentionally skipped — the user has already done it.
+      const HINT_KEYS = new Set(['search', 'body-parts', 'activities', 'feelings', 'past-problems', 'report', 'reviewed', 'delete', 'completed']);
       const NO_HINT_KEYS = new Set(['welcome']);
       const hasHint = HINT_KEYS.has(it.key);
       const showHintBtn = !NO_HINT_KEYS.has(it.key);

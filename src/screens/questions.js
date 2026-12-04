@@ -14,17 +14,23 @@ export function questionModal() {
   if (!sym) return null;
 
   // Post-submit success view (add Save or edit Done). Mirrors the real app's
-  // SymptomQuestionnaire thumbs-up + Saved + Close. Close-only dismiss —
-  // backdrop clicks do nothing while this view is showing.
+  // SymptomQuestionnaire thumbs-up + Saved + Close. Backdrop click and the
+  // Close button both dismiss (same path as the question modal).
   if (state.showSavedSuccess) {
     const savedLabel = t('Saved', 'Guardado');
-    return el('div', { class: 'modal-backdrop' },
+    return el('div', {
+      class: 'modal-backdrop',
+      onclick: (e) => {
+        if (e.target.classList.contains('modal-backdrop')) dismissQuestionnaireModal();
+      },
+    },
       el('div', {
         class: 'modal-card modal-card--saved',
         role: 'dialog',
         'aria-modal': 'true',
         'aria-labelledby': 'q-saved-title',
         'aria-label': savedLabel,
+        onclick: (e) => e.stopPropagation(),
       },
         el('img', {
           class: 'q-saved-icon',
@@ -93,11 +99,13 @@ export function questionModal() {
       else if (origin === 'activities' || origin === 'activity-detail') state.tutorialFlags.pickedActivities = true;
       else if (origin === 'feelings') state.tutorialFlags.pickedFeelings = true;
       // Session-2 "Add a past problem" step credits a prior-problems pick.
-      if (sym.category === 'prior_problems') state.tutorialFlags.session2AddedPastProblem = true;
+      const isPastProblem = sym.category === 'prior_problems';
+      if (isPastProblem) state.tutorialFlags.session2AddedPastProblem = true;
       // Per-session report counter — powers the session-2 "Report a new
-      // problem" step. Reset on logout, so a session-1 report does NOT
-      // pre-credit the user in session 2.
-      state.sessionProblemsLogged += 1;
+      // problem" step. Past-problem re-reports must NOT count here, or
+      // "Add a past problem" would also check off "Report a new problem".
+      // Reset on logout, so a session-1 report does NOT pre-credit session 2.
+      if (!isPastProblem) state.sessionProblemsLogged += 1;
       // Keep pendingSymptom mounted so the Saved confirmation can render.
       state.showSavedSuccess = true;
       render();

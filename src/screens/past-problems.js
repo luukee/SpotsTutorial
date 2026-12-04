@@ -76,7 +76,7 @@ export function pastProblemsScreen() {
     el('main', { class: 'site-main past-problems-page' },
       el('header', { class: 'page-header' },
         el('h1', { class: 'page-title' }, t('Past Problems')),
-        el('p', { class: 'page-subtitle' }, t('These are problems your child has reported before. Tap any one to add it to today’s session.')),
+        el('p', { class: 'page-subtitle' }, t('These are problems you have reported before. Tap any one to add it to today’s session.')),
       ),
       el('div', { class: 'two-col' },
         body,

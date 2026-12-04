@@ -46,9 +46,12 @@ function accountAction() {
     isTerminal,
     isFinishMode,
     actionDisabled,
-    actionLabel: isFinishMode ? t('Finish Tutorial') : t('Logout'),
+    // Keep the primary label as Logout; session-2 completion adds a
+    // secondary "(Finish Tutorial)" hint instead of replacing the verb.
+    actionLabel: t('Logout'),
+    actionSubtext: isFinishMode ? t('(Finish Tutorial)') : null,
     actionTitle: sessionComplete
-      ? (isFinishMode ? t('Finish the tutorial') : t('Log out'))
+      ? (isFinishMode ? t('Log out (finish tutorial)') : t('Log out'))
       : t('Complete all tutorial steps to log out'),
     remainingItems: actionDisabled
       ? tutorialProgressItems().filter(i => !i.done)
@@ -279,7 +282,7 @@ function mobileDrawer(activeKey, action) {
       action.isTerminal ? null : el('button', {
         type: 'button',
         id: 'mobile-logout',
-        class: 'mobile-account-btn' + (action.actionDisabled ? ' is-disabled' : ''),
+        class: 'mobile-account-btn' + (action.actionDisabled ? ' is-disabled' : '') + (action.isFinishMode ? ' is-finish' : ''),
         title: action.actionTitle,
         'aria-disabled': action.actionDisabled ? 'true' : 'false',
         'aria-describedby': showLogoutHint ? 'mobile-logout-reason' : null,
@@ -291,7 +294,10 @@ function mobileDrawer(activeKey, action) {
           }
           runAccountAction(action);
         },
-      }, action.actionLabel),
+      },
+        action.actionLabel,
+        action.actionSubtext ? el('span', { class: 'mobile-logout-sub' }, ' ' + action.actionSubtext) : null,
+      ),
       reason,
     ),
     el('p', { class: 'mobile-reporting-status' },
@@ -440,7 +446,12 @@ export function userMenu() {
     title: action.actionTitle,
     'aria-disabled': action.actionDisabled ? 'true' : 'false',
     onclick: () => runAccountAction(action),
-  }, action.actionLabel);
+  },
+    el('span', { class: 'um-logout-label' }, action.actionLabel),
+    action.actionSubtext
+      ? el('span', { class: 'um-logout-sub' }, action.actionSubtext)
+      : null,
+  );
 
   const reasonBlock = action.actionDisabled ? el('div', { class: 'um-reason', role: 'tooltip' },
     el('div', { class: 'um-reason-title' }, t('Finish these steps to log out:')),
