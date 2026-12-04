@@ -14,17 +14,23 @@ export function questionModal() {
   if (!sym) return null;
 
   // Post-submit success view (add Save or edit Done). Mirrors the real app's
-  // SymptomQuestionnaire thumbs-up + Saved + Close. Close-only dismiss —
-  // backdrop clicks do nothing while this view is showing.
+  // SymptomQuestionnaire thumbs-up + Saved + Close. Backdrop click and the
+  // Close button both dismiss (same path as the question modal).
   if (state.showSavedSuccess) {
     const savedLabel = t('Saved', 'Guardado');
-    return el('div', { class: 'modal-backdrop' },
+    return el('div', {
+      class: 'modal-backdrop',
+      onclick: (e) => {
+        if (e.target.classList.contains('modal-backdrop')) dismissQuestionnaireModal();
+      },
+    },
       el('div', {
         class: 'modal-card modal-card--saved',
         role: 'dialog',
         'aria-modal': 'true',
         'aria-labelledby': 'q-saved-title',
         'aria-label': savedLabel,
+        onclick: (e) => e.stopPropagation(),
       },
         el('img', {
           class: 'q-saved-icon',
