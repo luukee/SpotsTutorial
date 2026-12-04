@@ -837,8 +837,12 @@ export function hintModal() {
   } else if (key === 'body-parts') {
     title = t('How to pick a Body Part');
     body = bodyPartsHintStage();
-  } else if (key === 'activities') {
-    title = t('How to pick an Activity');
+  } else if (key === 'activities' || key === 'report') {
+    // Session-2 "Report a new problem" reuses the Activities walkthrough —
+    // same pick-a-symptom flow, different title for the checklist step.
+    title = key === 'report'
+      ? t('How to report a new problem')
+      : t('How to pick an Activity');
     body = activitiesHintStage();
   } else if (key === 'feelings') {
     title = t('How to pick a Feeling');
