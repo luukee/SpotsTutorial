@@ -844,7 +844,7 @@ body.modal-open {
   /* The body SVG defines <filter id="glow"> for this exact purpose. */
   filter: url(#glow);
 }
-.body-svg .body-part.highlighted:not(:has(.body-part.highlighted)) > .body-fill path {
+.body-svg .body-part.highlighted:not(:has(.body-part.highlighted)) > .body-fill :is(path, polygon) {
   fill: #C3E2E2; /* teal-soft tint, matches st15 in the body SVG palette */
 }
 
