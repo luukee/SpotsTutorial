@@ -68,10 +68,9 @@ export function tutorialDock() {
       el('div', { class: 'progress-fill', style: { width: pct + '%' } }),
     ),
     el('ul', { class: 'tdp-list' }, items.map(it => {
-      // Session-1 demos plus session-2 `report` (reuses the Activities
-      // walkthrough) and `reviewed` / `delete` / `completed`. Welcome is
+      // Session-1 demos plus session-2 past-problems / completed. Welcome is
       // intentionally skipped — the user has already done it.
-      const HINT_KEYS = new Set(['search', 'body-parts', 'activities', 'feelings', 'past-problems', 'report', 'reviewed', 'delete', 'completed']);
+      const HINT_KEYS = new Set(['search', 'body-parts', 'activities', 'feelings', 'past-problems', 'delete', 'completed']);
       const NO_HINT_KEYS = new Set(['welcome']);
       const hasHint = HINT_KEYS.has(it.key);
       const showHintBtn = !NO_HINT_KEYS.has(it.key);

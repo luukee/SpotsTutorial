@@ -12,10 +12,8 @@ export function go(screen, opts = {}) {
   if (screen === 'body-parts') state.previousBodyPart = null;
   // Tutorial milestone flags. Session 1 has a "View Past Problems" step that
   // counts as soon as the user lands on the screen. Session 2's equivalent
-  // step is "Add a past problem" — that's checked off in the items list by
-  // looking at `state.selected`, so no flag write is needed here. The
-  // Session 2's "Edit your problems" milestone (`session2VisitedReview`)
-  // is set in `openEditSymptom()`. Session 1 has no edit step.
+  // step is "Add a past problem" — that flag is set when a prior-problems
+  // pick is finalized in the question modal (not on screen enter).
   if (screen === 'past-problems' && state.session !== 2) {
     state.tutorialFlags.viewedPastProblems = true;
   }
@@ -33,10 +31,10 @@ export function go(screen, opts = {}) {
 }
 
 // Ends the current session ("logout"). Clears in-progress symptom-picking
-// state and the per-session report counter, but PRESERVES pastProblemsArchive
-// (carries into Session 2) and the session-1 tutorialFlags (the dock keeps
-// its session-1 context). Also resets session-2 flags so they start fresh
-// when the user logs back in. Routes to the login screen.
+// state, but PRESERVES pastProblemsArchive (carries into Session 2) and the
+// session-1 tutorialFlags (the dock keeps its session-1 context). Also
+// resets session-2 flags so they start fresh when the user logs back in.
+// Routes to the login screen.
 
 export function logout() {
   // Logout IS the "finish session" gesture: flip the completion flag for
@@ -80,13 +78,11 @@ export function logout() {
   state.tutorialDockOpen = false;
   state.activeHintKey = null;
   state.userMenuOpen = false;
-  state.sessionProblemsLogged = 0;
   // Reset session-2 flags only when logging out from session 1, so the
   // session-2 checklist starts fresh. Logging out from session 2 (rare —
   // the normal session-2 terminus is "Finish Tutorial") leaves the flag
   // we just set above intact.
   if (!isS2) {
-    state.tutorialFlags.session2VisitedReview = false;
     state.tutorialFlags.session2AddedPastProblem = false;
     state.tutorialFlags.session2Completed = false;
   }
@@ -137,13 +133,11 @@ export function skipToNextSession() {
   state.tutorialDockOpen = false;
   state.activeHintKey = null;
   state.userMenuOpen = false;
-  state.sessionProblemsLogged = 0;
   if (isS2) {
     state.tutorialFlags.session2Completed = true;
     go('tutorial-complete');
   } else {
     state.session = 2;
-    state.tutorialFlags.session2VisitedReview = false;
     state.tutorialFlags.session2AddedPastProblem = false;
     state.tutorialFlags.session2Completed = false;
     go('welcome-back');
@@ -205,6 +199,5 @@ export function openEditSymptom(sym) {
   state.questionStep = 0;
   state.showSavedSuccess = false;
   state.showSevereAlert = false;
-  if (state.session === 2) state.tutorialFlags.session2VisitedReview = true;
   render();
 }
