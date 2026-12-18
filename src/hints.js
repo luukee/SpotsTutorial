@@ -837,12 +837,8 @@ export function hintModal() {
   } else if (key === 'body-parts') {
     title = t('How to pick a Body Part');
     body = bodyPartsHintStage();
-  } else if (key === 'activities' || key === 'report') {
-    // Session-2 "Report a new problem" reuses the Activities walkthrough —
-    // same pick-a-symptom flow, different title for the checklist step.
-    title = key === 'report'
-      ? t('How to report a new problem')
-      : t('How to pick an Activity');
+  } else if (key === 'activities') {
+    title = t('How to pick an Activity');
     body = activitiesHintStage();
   } else if (key === 'feelings') {
     title = t('How to pick a Feeling');
@@ -850,9 +846,6 @@ export function hintModal() {
   } else if (key === 'past-problems') {
     title = t('How to use Past Problems');
     body = pastProblemsHintStage();
-  } else if (key === 'reviewed') {
-    title = t('How to edit a problem');
-    body = editProblemsHintStage();
   } else if (key === 'delete') {
     title = t('How to delete a problem');
     body = deleteProblemHintStage();
@@ -891,15 +884,3 @@ export function hintModal() {
     ),
   );
 }
-
-// Open the question modal in EDIT mode for an already-selected symptom.
-// The modal pre-fills each rating with the user's previous choice and writes
-// edits BACK TO THE ORIGINAL `state.selected` entry live (no Save button) —
-// see the `setAnswer` path in `questionModal()`. We keep a `pendingSymptom`
-// pointer here only so the modal can read the symptom's name/answers for
-// rendering; we do NOT clone the answers (writes target the original).
-//
-// Clicking a Problem Station row to open the modal satisfies session 2's
-// "Edit your problems" tutorial milestone. Session 1 no longer has an edit
-// step — its tutorial step is "Delete a problem", set in the trash button
-// handler in problemStation().

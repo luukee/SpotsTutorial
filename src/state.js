@@ -61,11 +61,6 @@ export const state = {
   session: 1,
   // Identity shown in the user dropdown. Pure in-memory, no auth.
   user: { name: 'User' },
-  // Tracks symptoms finalized in the CURRENT session (resets on logout /
-  // session start). Powers the session-2 "Reported a problem" step which
-  // needs to detect a NEW report after returning, regardless of what carries
-  // over in pastProblemsArchive.
-  sessionProblemsLogged: 0,
   // Browser TTS (speechSynthesis) speaking state for Listen / Stop toggle.
   isSpeaking: false,
   tutorialFlags: {
@@ -84,7 +79,6 @@ export const state = {
     viewedPastProblems: false,
     // Session 2 flags — namespaced so we don't conflict with reset values
     // when the user logs back in. Reset on logout in `logout()`.
-    session2VisitedReview: false,
     session2AddedPastProblem: false,
     session2Completed: false,
     // `completedSession` / `session2Completed` flip in `logout()` — the

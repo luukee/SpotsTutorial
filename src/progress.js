@@ -27,11 +27,11 @@ export function session1ProgressItems() {
 
 export function session2ProgressItems() {
   const f = state.tutorialFlags;
+  // Session 2 is intentionally short: practice Past Problems → cart, then
+  // Logout. Extra "report" / "edit" steps confused participants (issue #42).
   return [
-    { key: 'past-problems', label: t('Add a past problem'),    done: f.session2AddedPastProblem },
-    { key: 'report',        label: t('Report a new problem'),    done: state.sessionProblemsLogged > 0 },
-    { key: 'reviewed',      label: t('Edit your problems'),             done: f.session2VisitedReview },
-    { key: 'completed',     label: t('Logout'),                               done: f.session2Completed },
+    { key: 'past-problems', label: t('Add a past problem'), done: f.session2AddedPastProblem },
+    { key: 'completed',     label: t('Logout'),             done: f.session2Completed },
   ];
 }
 
