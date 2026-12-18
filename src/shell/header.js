@@ -14,6 +14,14 @@ import { isNarrowViewport } from '../viewport.js';
 
 const MENU_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>';
 const CLOSE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>';
+// Matches spots-app lucide-react `ClipboardPen` on the Problem Station trigger.
+const CLIPBOARD_PEN_SVG =
+  '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+  '<rect width="8" height="4" x="8" y="2" rx="1"/>' +
+  '<path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5.5"/>' +
+  '<path d="M4 13.5V6a2 2 0 0 1 2-2h2"/>' +
+  '<path d="M13.378 15.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/>' +
+  '</svg>';
 
 const REPORT_MESSAGE = 'Reports are part of the full SPOTS site. This tutorial build focuses on the symptom-reporting flow and does not include the reporting view.';
 const SETTINGS_MESSAGE = 'Settings are part of the full SPOTS site. This tutorial build focuses on the symptom-reporting flow and does not include the settings view.';
@@ -221,9 +229,7 @@ function problemStationButton(open) {
       toggleProblemStation();
     },
   },
-    open
-      ? el('span', { class: 'mobile-icon-svg', html: CLOSE_SVG })
-      : el('img', { src: '/assets/SPOTSNavBarIcons/SPOTS-Current-Problem-Icon_02.svg', alt: '' }),
+    el('span', { class: 'mobile-icon-svg', html: open ? CLOSE_SVG : CLIPBOARD_PEN_SVG }),
     !open && count > 0
       ? el('span', { class: 'ps-count-badge', 'aria-hidden': 'true' }, count > 99 ? '99+' : String(count))
       : null,
